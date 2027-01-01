@@ -1,6 +1,6 @@
 'use client';
 import type { JsonType, PaginationLinks } from '@/lib/types';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { FaAngleLeft, FaAngleRight } from 'react-icons/fa6';
 
 interface PaginationProps {
@@ -10,6 +10,7 @@ interface PaginationProps {
 
 export default function Pagination({ links, dictionary }: PaginationProps) {
   const router = useRouter();
+  const pathname = usePathname(); // keeps the language prefix
   const searchParams = useSearchParams();
   const [prev, next] = dictionary.split('|');
 
@@ -26,7 +27,7 @@ export default function Pagination({ links, dictionary }: PaginationProps) {
         }`}
         onClick={() => {
           router.push(
-            `/projects?page=${Number(page_num) - 1}&per_page=${per_page}`
+            `${pathname}?page=${Number(page_num) - 1}&per_page=${per_page}`
           );
         }}
         disabled={!links.prev}
@@ -49,7 +50,7 @@ export default function Pagination({ links, dictionary }: PaginationProps) {
         }`}
         onClick={() => {
           router.push(
-            `/projects?page=${Number(page_num) + 1}&per_page=${per_page}`
+            `${pathname}?page=${Number(page_num) + 1}&per_page=${per_page}`
           );
         }}
         disabled={!links.next}

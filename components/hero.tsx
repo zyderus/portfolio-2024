@@ -36,7 +36,7 @@ export default function Hero({ lang, dictionary }: SectionProps) {
             </Button>
           </LinkIntl>
           <a
-            href={`/resume/Rustam_Ziyodov_Frontend_2025_${lang}.pdf`}
+            href={myData.resumePath(lang)}
             target='_blank'
             rel='noopener noreferrer'
             className='flex-1 sm:w-1/2'
@@ -53,6 +53,7 @@ export default function Hero({ lang, dictionary }: SectionProps) {
         <div className='flex space-x-4 justify-center sm:justify-start'>
           <a
             href={myData.linkedInUrl}
+            aria-label='LinkedIn'
             target='_blank'
             rel='noopener noreferrer'
           >
@@ -60,7 +61,12 @@ export default function Hero({ lang, dictionary }: SectionProps) {
               <FaLinkedin className='text-3xl' />
             </HoverBox>
           </a>
-          <a href={myData.githubUrl} target='_blank' rel='noopener noreferrer'>
+          <a
+            href={myData.githubUrl}
+            aria-label='GitHub'
+            target='_blank'
+            rel='noopener noreferrer'
+          >
             <HoverBox>
               <FaGithub className='text-3xl' />
             </HoverBox>

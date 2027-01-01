@@ -12,6 +12,15 @@ interface CountdownButtonProps {
   dictionary: JsonType;
 }
 
+// 21600 -> 6:00:00, 75 -> 1:15
+function formatCountdown(seconds: number) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = String(seconds % 60).padStart(2, '0');
+
+  return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+}
+
 export default function CountdownButton({
   loading,
   remainingTime,
@@ -41,7 +50,7 @@ export default function CountdownButton({
         {buttonLabel}
       </Button>
       {countdown > 0 && (
-        <p className='text-accent'>{`${resend} ${countdown}`}</p>
+        <p className='text-accent'>{`${resend} ${formatCountdown(countdown)}`}</p>
       )}
     </>
   );

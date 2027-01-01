@@ -9,7 +9,6 @@ export default async function ContactPage({ params: { lang } }: PageProps) {
   const {
     intl: {
       page: { contact },
-      data: { name },
     },
   } = await getDictionary(lang);
 
@@ -17,9 +16,7 @@ export default async function ContactPage({ params: { lang } }: PageProps) {
     <section>
       <ToastContainer />
       <SectionHeader title={contact?.title} />
-      <ContactForm
-        dictionary={{ ...contact, reply: { ...contact.reply, lang, name } }}
-      />
+      <ContactForm dictionary={contact} lang={lang} />
     </section>
   );
 }
