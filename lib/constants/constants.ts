@@ -52,8 +52,8 @@ export const myData = {
   name: "Rustam",
   githubUrl: "https://github.com/zyderus",
   linkedInUrl: "https://www.linkedin.com/in/rustamziyodov",
-  portfolioUrl: "http://www.rystam.com",
-  resumeUrl: (lang: string) =>
-    `https://www.rystam.com/resume/resume_${lang}.pdf`,
+  // Every resume link uses this; update it when the files in public/resume change
+  resumePath: (lang: string) =>
+    `/resume/Rustam_Ziyodov_Frontend_2025_${lang}.pdf`,
   telegramNick: "@rystamz",
 };

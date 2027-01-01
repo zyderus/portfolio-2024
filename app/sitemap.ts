@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     {
-      url: 'https://acme.com/projects',
+      url: 'https://www.rystam.com/projects',
       lastModified: new Date(),
       alternates: {
         languages: {

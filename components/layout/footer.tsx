@@ -40,7 +40,7 @@ export default async function Footer({ lang }: LangProps) {
     {
       id: 'resume',
       label: 'Resume',
-      url: `/resume/resume_${lang}.pdf`,
+      url: myData.resumePath(lang),
       external: true,
     },
     navLinks[navLinks.length - 1],
@@ -71,7 +71,7 @@ export default async function Footer({ lang }: LangProps) {
         </ul>
 
         <p>
-          &copy; 2024 {name}. {footer?.rightsReserved}
+          &copy; 2024–{new Date().getFullYear()} {name}. {footer?.rightsReserved}
         </p>
         <p className='text-left'>ver: {version}</p>
       </section>

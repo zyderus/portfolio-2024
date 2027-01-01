@@ -1,5 +1,5 @@
 'use client';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Dropdown, { Item } from './dropdown';
 import type { JsonType } from '@/lib/types';
 
@@ -9,6 +9,7 @@ interface PerPageSelectorProps {
 
 export default function PerPageSelector({ dictionary }: PerPageSelectorProps) {
   const router = useRouter();
+  const pathname = usePathname(); // keeps the language prefix
   const searchParams = useSearchParams();
   const [, , perPage] = dictionary.split('|');
 
@@ -22,7 +23,7 @@ export default function PerPageSelector({ dictionary }: PerPageSelectorProps) {
 
   const setItemsPerPage = (newItemsPerPage: string) => {
     if (newItemsPerPage === per_page) return;
-    router.push(`/projects?page=1&per_page=${newItemsPerPage}`);
+    router.push(`${pathname}?page=1&per_page=${newItemsPerPage}`);
   };
 
   return (

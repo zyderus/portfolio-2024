@@ -30,7 +30,7 @@ export default async function ProjectPage({ params, searchParams }: any) {
 
       <div className='px-1 xs:px4 sm:px-8 mx-auto'>
         <PaginationSet
-          paginationData={data.pagination}
+          paginationData={data.pagination ?? {}}
           dictionary={projects?.pagination}
         />
 
@@ -39,7 +39,7 @@ export default async function ProjectPage({ params, searchParams }: any) {
         </Suspense>
 
         <PaginationSet
-          paginationData={data.pagination}
+          paginationData={data.pagination ?? {}}
           dictionary={projects?.pagination}
         />
       </div>

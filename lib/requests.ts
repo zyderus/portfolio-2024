@@ -3,6 +3,8 @@ import { parseLinkHeader } from './parse-headers';
 import type { FeatureProject, PaginationLinks, Repo } from './types';
 
 const { GITHUB_USERNAME, GITHUB_TOKEN } = process.env;
+// Without this Next.js 14 caches GitHub responses with no expiry
+const GITHUB_REVALIDATE = 3600; // seconds
 const apiDomain = process.env.NEXT_PUBLIC_DOMAIN || null;
 
 export async function fetchFeatureProjects(): Promise<FeatureProject[] | []> {
@@ -35,7 +37,10 @@ export const fetchGithubReposByTopic = async (
       headers.Authorization = `token ${GITHUB_TOKEN}`;
     }
 
-    const response = await fetch(url, { headers });
+    const response = await fetch(url, {
+      headers,
+      next: { revalidate: GITHUB_REVALIDATE },
+    });
 
     if (!response.ok) {
       throw new Error(
@@ -71,7 +76,10 @@ export const fetchGithubRepos = async (
       headers.Authorization = `token ${GITHUB_TOKEN}`;
     }
 
-    const response = await fetch(url, { headers });
+    const response = await fetch(url, {
+      headers,
+      next: { revalidate: GITHUB_REVALIDATE },
+    });
 
     if (!response.ok) {
       throw new Error(

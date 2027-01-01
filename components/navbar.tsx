@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { i18n, type Locale } from '@/i18n.config';
 import type { JsonType } from '@/lib/types';
+import { myData } from '@/lib/constants/constants';
 import LinkIntl from '@/components/ui/link-intl';
 import ThemeSwitcher from '@/components/ui/theme-switcher';
 import MobileMenu from '@/components/ui/mobile-menu';
@@ -92,7 +93,7 @@ export default function Navbar({ lang, dictionary, version }: NavbarProps) {
           version={version}
         >
           <a
-            href={`/resume/resume_${lang}.pdf`}
+            href={myData.resumePath(lang)}
             target='_blank'
             rel='noopener noreferrer'
             className='w-full'

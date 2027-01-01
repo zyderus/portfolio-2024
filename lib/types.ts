@@ -11,6 +11,12 @@ export interface LangProps {
   lang: Locale;
 }
 
+export interface ContactFormValues {
+  name: string;
+  email: string;
+  message: string;
+}
+
 export interface SectionProps {
   lang: Locale;
   dictionary: JsonType;

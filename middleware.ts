@@ -1,8 +1,7 @@
 import { chain } from './middlewares/chain';
 import { i18nMiddleware } from './middlewares/i18nMiddleware';
-import { rateLimitMiddleware } from './middlewares/rateLimitMiddleware';
 
-const middlewares = [rateLimitMiddleware, i18nMiddleware];
+const middlewares = [i18nMiddleware];
 
 export default chain(middlewares);
 

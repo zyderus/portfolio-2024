@@ -12,7 +12,11 @@ export default function HamburgerMenu({
       onClick={toggleMenuOpen}
       className='block md:hidden p-1 cursor-pointer z-50 group'
     >
-      <button className='relative w-9 h-9 flex items-center justify-center focus:outline-none'>
+      <button
+        aria-label='Menu'
+        aria-expanded={isOpen}
+        className='relative w-9 h-9 flex items-center justify-center focus:outline-none'
+      >
         <span
           className={`block absolute h-0.5 bg-color-primary transform transition duration-100 ease-in-out ${
             isOpen ? 'rotate-45 w-[85%]' : '-translate-y-1.5 w-full'
