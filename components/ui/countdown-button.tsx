@@ -12,7 +12,7 @@ interface CountdownButtonProps {
   dictionary: JsonType;
 }
 
-// 21600 -> 6:00:00, 75 -> 1:15
+// 3600 -> 1:00:00, 600 -> 10:00
 function formatCountdown(seconds: number) {
   const h = Math.floor(seconds / 3600);
   const m = Math.floor((seconds % 3600) / 60);

@@ -77,7 +77,7 @@ export default function ContactForm({ dictionary, lang }: ContactFormProps) {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...data, token }),
+        body: JSON.stringify({ ...data, token, lang }),
       });
 
       if (response.ok) {
