@@ -1,9 +1,9 @@
-import { myData, type NavLink, navLinks } from '@/lib/constants/constants';
-import LinkIntl from '../ui/link-intl';
-import { getDictionary } from '@/lib/dictionary';
-import type { LangProps } from '@/lib/types';
-import Interests from '../interests';
-import { getAppVersion } from '@/lib/getAppVersion';
+import { myData, type NavLink, navLinks } from "@/lib/constants/constants";
+import { getDictionary } from "@/lib/dictionary";
+import { getAppVersion } from "@/lib/getAppVersion";
+import type { LangProps } from "@/lib/types";
+import Interests from "../interests";
+import LinkIntl from "../ui/link-intl";
 
 interface FooterLink extends NavLink {
   external?: boolean;
@@ -12,14 +12,14 @@ interface FooterLink extends NavLink {
 const staticLinks: FooterLink[] = [
   ...navLinks.slice(0, -1),
   {
-    id: 'linkedin',
-    label: 'LinkedIn',
+    id: "linkedin",
+    label: "LinkedIn",
     url: myData.linkedInUrl,
     external: true,
   },
   {
-    id: 'github',
-    label: 'Github',
+    id: "github",
+    label: "Github",
     url: myData.githubUrl,
     external: true,
   },
@@ -38,8 +38,8 @@ export default async function Footer({ lang }: LangProps) {
   const footerLinks: FooterLink[] = [
     ...staticLinks,
     {
-      id: 'resume',
-      label: 'Resume',
+      id: "resume",
+      label: "Resume",
       url: myData.resumePath(lang),
       external: true,
     },
@@ -47,18 +47,18 @@ export default async function Footer({ lang }: LangProps) {
   ];
 
   return (
-    <div className='bg-bg-secondary w-full'>
-      <section className='min-h-40 pt-10 pb-14 text-center text-sm space-y-8 text-color-primary/80'>
+    <div className="bg-bg-secondary w-full">
+      <section className="min-h-40 pt-10 pb-14 text-center text-sm space-y-8 text-color-primary/80">
         <Interests dictionary={footer?.tooltip?.interests} />
 
-        <ul className='flex flex-wrap justify-center list-none mx-auto gap-x-2 md:gap-x-4'>
+        <ul className="flex flex-wrap justify-center list-none mx-auto gap-x-2 md:gap-x-4">
           {footerLinks.map(({ id, label, url, external }) => (
             <li
               key={id}
-              className='hover:text-accent transition-colors duration-100'
+              className="hover:text-accent transition-colors duration-100"
             >
               {external ? (
-                <a href={url} target='_blank' rel='noopener noreferrer'>
+                <a href={url} target="_blank" rel="noopener noreferrer">
                   {navigation[id] || label}
                 </a>
               ) : (
@@ -71,9 +71,9 @@ export default async function Footer({ lang }: LangProps) {
         </ul>
 
         <p>
-          &copy; 2024–{new Date().getFullYear()} {name}. {footer?.rightsReserved}
+          &copy; 2024 {name}. {footer?.rightsReserved}
         </p>
-        <p className='text-left'>ver: {version}</p>
+        <p className="text-left">ver: {version}</p>
       </section>
     </div>
   );
